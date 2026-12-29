@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { ArrowRight, Lock, Radio, ScanLine } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
-import { Alert, BrandMark, Button, Card, Field, Input } from '../components/ui'
-
-const DOCK_BAYS = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06']
+import { Alert, BrandMark, Button } from '../components/ui'
 
 export function LoginPage() {
   const { user, login } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -32,113 +31,108 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-canvas lg:grid-cols-[1.05fr_1fr]">
-      <div className="dock-grid relative hidden flex-col justify-between overflow-hidden bg-navy p-12 text-white lg:flex">
-        <div className="flex items-center gap-3">
-          <BrandMark inverted className="h-9 w-9" />
-          <div className="leading-none">
-            <p className="text-[15.5px] font-semibold tracking-[-0.02em]">Dockline</p>
-            <p className="mt-1 text-[11px] text-white/50">Warehouse operations</p>
-          </div>
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12 sm:px-6">
+      {/* Subtle architectural background grid */}
+      <div
+        className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,rgba(17,24,39,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,24,39,0.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,#000_60%,transparent_100%)]"
+        aria-hidden="true"
+      />
+
+      <main className="relative z-10 w-full max-w-[420px] animate-fade-in">
+        {/* Brand lockup */}
+        <div className="mb-8 flex flex-col items-center text-center">
+          <BrandMark className="h-10 w-10 rounded-xl" />
+          <p className="mt-3 text-[16px] font-semibold tracking-[-0.02em] text-ink">Dockline</p>
+          <p className="mt-0.5 text-[12.5px] text-muted">Smart warehouse management</p>
         </div>
 
-        <div className="relative z-10 max-w-lg">
-          <h1 className="text-[36px] font-semibold leading-[1.15] tracking-[-0.03em] text-white">
-            Calm, predictable dock scheduling for busy yards.
-          </h1>
-          <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-white/60">
-            Book carrier time slots without double-booking, allocate compatible bays automatically,
-            and move trucks through the gate with single-use QR passes.
-          </p>
-
-          {/* Subtle architectural dock bay diagram */}
-          <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.03] p-5">
-            <div className="mb-3 flex items-center justify-between text-[11px] text-white/45">
-              <span>Yard bay layout</span>
-              <span className="mono">Loading &amp; unloading</span>
-            </div>
-            <div className="grid grid-cols-6 gap-2">
-              {DOCK_BAYS.map((bay, index) => (
-                <div
-                  key={bay}
-                  className="flex flex-col items-center gap-2 rounded-md border border-white/10 bg-white/[0.02] px-1.5 py-3"
-                >
-                  <span
-                    className={`h-10 w-full rounded-[3px] ${
-                      index === 1 || index === 4
-                        ? 'bg-[#3B82F6]/35 ring-1 ring-inset ring-[#60A5FA]/40'
-                        : index === 3
-                          ? 'bg-amber-400/20 ring-1 ring-inset ring-amber-300/35'
-                          : 'bg-emerald-400/20 ring-1 ring-inset ring-emerald-300/30'
-                    }`}
-                  />
-                  <span className="mono text-[10px] text-white/55">{bay}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-xs text-white/55">
-          <span className="flex items-center gap-2">
-            <Lock className="h-3.5 w-3.5 text-white/40" /> Role-based consoles
-          </span>
-          <span className="flex items-center gap-2">
-            <ScanLine className="h-3.5 w-3.5 text-white/40" /> Single-use QR check-in
-          </span>
-          <span className="flex items-center gap-2">
-            <Radio className="h-3.5 w-3.5 text-white/40" /> Live WebSocket queue
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center px-6 py-10 sm:px-10">
-        <div className="w-full max-w-[420px] animate-fade-in">
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <BrandMark />
-            <span className="text-[15.5px] font-semibold tracking-tight text-ink">Dockline</span>
+        {/* Auth card */}
+        <section className="rounded-2xl border border-line bg-surface p-7 shadow-[0_8px_30px_rgba(17,24,39,0.05)] sm:p-8">
+          <div className="text-center">
+            <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-ink">Sign in</h1>
+            <p className="mt-1.5 text-[13.5px] text-muted">
+              Enter your credentials to access your account.
+            </p>
           </div>
 
-          <h2 className="text-[26px] font-semibold tracking-[-0.025em] text-ink">Sign in</h2>
-          <p className="mt-1.5 text-[13.5px] text-muted">
-            Enter your credentials to open your warehouse console.
-          </p>
+          <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-4">
+            {error && <Alert type="error">{error}</Alert>}
 
-          <Card className="mt-6">
-            <form onSubmit={(event) => void submit(event)} className="space-y-4">
-              {error && <Alert type="error">{error}</Alert>}
-              <Field labelText="Work email">
-                <Input
+            <div>
+              <label className="label" htmlFor="login-email">
+                Work email
+              </label>
+              <div className="relative">
+                <Mail
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  aria-hidden="true"
+                />
+                <input
+                  id="login-email"
                   type="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required
                   autoComplete="email"
+                  placeholder="name@company.com"
+                  className="input h-10 pl-9"
                 />
-              </Field>
-              <Field labelText="Password">
-                <Input
-                  type="password"
+              </div>
+            </div>
+
+            <div>
+              <label className="label" htmlFor="login-password">
+                Password
+              </label>
+              <div className="relative">
+                <Lock
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  aria-hidden="true"
+                />
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
                   autoComplete="current-password"
+                  placeholder="Enter your password"
+                  className="input h-10 pl-9 pr-10"
                 />
-              </Field>
-              <Button type="submit" variant="primary" loading={submitting} className="w-full">
-                Sign in <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-          </Card>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted transition-colors hover:bg-gray-100 hover:text-ink"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
 
-          <p className="mt-6 text-center text-[13px] text-muted">
+            <Button
+              type="submit"
+              variant="primary"
+              loading={submitting}
+              className="group mt-2 h-10 w-full text-[13.5px]"
+            >
+              Sign in
+              <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Button>
+          </form>
+
+          <p className="mt-6 border-t border-line pt-5 text-center text-[13px] text-muted">
             New carrier?{' '}
             <Link to="/register" className="font-medium text-accent hover:underline">
               Create a driver account
             </Link>
           </p>
-        </div>
-      </div>
+        </section>
+
+        <p className="mt-6 text-center text-[12px] text-muted">
+          © {new Date().getFullYear()} Dockline
+        </p>
+      </main>
     </div>
   )
 }
