@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, Lock, Radio, ScanLine } from 'lucide-react'
+import { ArrowRight, Lock, Radio, ScanLine } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { DEMO_ACCOUNTS } from '../lib/constants'
 import { ApiError } from '../lib/api'
 import { Alert, BrandMark, Button, Card, Field, Input } from '../components/ui'
 
@@ -11,8 +10,8 @@ const DOCK_BAYS = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06']
 export function LoginPage() {
   const { user, login } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('admin@warehouse.demo')
-  const [password, setPassword] = useState('DemoPass123!')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -131,47 +130,6 @@ export function LoginPage() {
               </Button>
             </form>
           </Card>
-
-          <div className="mt-5 rounded-lg border border-line bg-surface p-4 shadow-card">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-ink">Demo accounts</p>
-              <span className="mono rounded bg-subtle px-2 py-0.5 text-[11px] text-muted ring-1 ring-inset ring-line">
-                DemoPass123!
-              </span>
-            </div>
-            <div className="mt-3 divide-y divide-gray-100 overflow-hidden rounded-md border border-line">
-              {DEMO_ACCOUNTS.map((account) => {
-                const selected = email === account.email
-                return (
-                  <button
-                    key={account.email}
-                    type="button"
-                    onClick={() => {
-                      setEmail(account.email)
-                      setPassword('DemoPass123!')
-                    }}
-                    className={`flex w-full items-center justify-between px-3 py-2.5 text-left text-xs transition-colors ${
-                      selected ? 'bg-accent-soft text-ink' : 'bg-surface hover:bg-subtle'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 font-medium text-ink">
-                      <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                          selected
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-line-strong bg-surface'
-                        }`}
-                      >
-                        {selected && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
-                      </span>
-                      {account.label}
-                    </span>
-                    <span className="mono text-[11px] text-muted">{account.email}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
 
           <p className="mt-6 text-center text-[13px] text-muted">
             New carrier?{' '}

@@ -1,11 +1,5 @@
 import type { BookingStatus, DockStatus, OperationType, Role } from '../types'
 
-export const DEMO_ACCOUNTS: { label: string; email: string; role: Role }[] = [
-  { label: 'Administrator', email: 'admin@warehouse.demo', role: 'admin' },
-  { label: 'Warehouse Staff', email: 'staff1@warehouse.demo', role: 'staff' },
-  { label: 'Driver', email: 'driver1@warehouse.demo', role: 'driver' },
-]
-
 export const BOOKING_STATUSES: BookingStatus[] = [
   'confirmed',
   'arrived',

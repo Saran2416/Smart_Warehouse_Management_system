@@ -33,7 +33,8 @@ describe('Authentication and role-based routing', () => {
     window.history.pushState({}, '', '/login')
 
     render(<App />)
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Work email'), 'alex.morgan@example.com')
+    await user.type(screen.getByLabelText('Password'), 'TestPass123!')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
     expect(await screen.findByText('Operations overview')).toBeInTheDocument()
