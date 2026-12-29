@@ -42,7 +42,7 @@ docker compose up --build
 - API docs (Swagger): <http://localhost:8000/docs>
 - Health check: <http://localhost:8000/health>
 
-The `api` container runs `alembic upgrade head` and `python -m app.seed` before starting Uvicorn. Override `POSTGRES_PASSWORD` and `JWT_SECRET_KEY` for anything beyond local development.
+The `api` container runs `alembic upgrade head` and `python -m app.seed` before starting Uvicorn. `POSTGRES_PASSWORD`, `JWT_SECRET_KEY`, and `DEMO_PASSWORD` are required in `.env`; no credentials are hardcoded in the backend.
 
 ## Local development
 
@@ -52,7 +52,7 @@ The `api` container runs `alembic upgrade head` and `python -m app.seed` before 
 cd backend
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp ../.env.example ../.env   # set DATABASE_URL and JWT_SECRET_KEY
+cp ../.env.example ../.env   # set DATABASE_URL, JWT_SECRET_KEY and DEMO_PASSWORD
 .venv/bin/alembic upgrade head
 .venv/bin/python -m app.seed
 .venv/bin/uvicorn app.main:app --reload --port 8000
@@ -72,7 +72,7 @@ Vite serves on <http://localhost:5173> and proxies `/api` and `/ws` to `http://l
 
 ### Demo credentials
 
-Seeded by `python -m app.seed` (idempotent, development only). Password for all accounts: **`DemoPass123!`**
+Seeded by `python -m app.seed` (idempotent, development only). The password for all seeded accounts is read from `DEMO_PASSWORD` in `.env` (never hardcoded in the backend). The live demo is seeded with `DemoPass123!`.
 
 | Role | Email | UI home |
 | --- | --- | --- |
@@ -123,4 +123,4 @@ Vitest covers authentication/RBAC routing, atomic booking submission, live WebSo
 
 ### Configuration
 
-See `.env.example` for all variables (`DATABASE_URL`, `JWT_SECRET_KEY`, token lifetimes, `CORS_ORIGINS`, rate limiting, and optional `VITE_API_BASE_URL` / `VITE_WS_BASE_URL`). The web app defaults to same-origin `/api` and `/ws`, which works behind the included Nginx reverse proxy.
+See `.env.example` for all variables (`DATABASE_URL`, `JWT_SECRET_KEY`, `DEMO_PASSWORD` for seeding, `POSTGRES_PASSWORD` for Docker Compose, token lifetimes, `CORS_ORIGINS`, rate limiting, and optional `VITE_API_BASE_URL` / `VITE_WS_BASE_URL`). The web app defaults to same-origin `/api` and `/ws`, which works behind the included Nginx reverse proxy.

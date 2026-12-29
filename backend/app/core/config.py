@@ -8,8 +8,9 @@ class Settings(BaseSettings):
 
     app_name: str = "Smart Warehouse Management System"
     environment: str = "development"
-    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/warehouse"
-    jwt_secret_key: str = "change-me-in-production-at-least-32-chars"
+    database_url: str
+    jwt_secret_key: str
+    demo_password: str | None = None
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 7
@@ -26,4 +27,4 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    return Settings()  # type: ignore[call-arg]  # required values come from the environment / .env

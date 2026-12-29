@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: warehouse
       POSTGRES_USER: warehouse
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-warehouse_dev_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
       - "5432:5432"
     volumes:
@@ -19,8 +19,9 @@ services:
     build:
       context: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg://warehouse:${POSTGRES_PASSWORD:-warehouse_dev_password}@db:5432/warehouse
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-at-least-32-chars}
+      DATABASE_URL: postgresql+psycopg://warehouse:${POSTGRES_PASSWORD}@db:5432/warehouse
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in .env}
       CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
       ENVIRONMENT: ${ENVIRONMENT:-development}
       RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}

@@ -4,7 +4,9 @@ from zoneinfo import ZoneInfo
 
 os.environ.setdefault("RATE_LIMIT_ENABLED", "false")
 os.environ.setdefault("JWT_SECRET_KEY", "test-only-secret-key-at-least-32-characters-long")
+os.environ.setdefault("DEMO_PASSWORD", "test-only-demo-password")
 os.environ.setdefault("ENVIRONMENT", "test")
+DEMO_PASSWORD = os.environ["DEMO_PASSWORD"]
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -25,7 +27,7 @@ from app.models import (  # noqa: E402
     User,
     Warehouse,
 )
-from app.seed import DEMO_PASSWORD, seed  # noqa: E402
+from app.seed import seed  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

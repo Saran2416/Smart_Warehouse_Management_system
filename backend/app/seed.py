@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.db_utils import commit
 from app.core.enums import (
     BookingStatus,
@@ -31,8 +32,6 @@ from app.models import (
     Warehouse,
 )
 from app.services.slots import ensure_slots_for_range
-
-DEMO_PASSWORD = "DemoPass123!"
 
 DRIVERS = [
     ("driver1@warehouse.demo", "Marcus Reed", "555-0101", "DL-448201"),
@@ -82,6 +81,10 @@ def seed(db: Session) -> dict:
     existing = db.scalar(select(Warehouse).where(Warehouse.code == "NGD-01"))
     if existing is not None:
         return {"seeded": False, "message": "Demo data already present"}
+
+    demo_password = get_settings().demo_password
+    if not demo_password:
+        raise RuntimeError("Set DEMO_PASSWORD in the environment before seeding demonstration data")
 
     warehouse = Warehouse(
         name="Northgate Distribution Center",
@@ -135,7 +138,7 @@ def seed(db: Session) -> dict:
             email=email,
             full_name=name,
             phone=phone,
-            password_hash=hash_password(DEMO_PASSWORD),
+            password_hash=hash_password(demo_password),
             role=UserRole.DRIVER.value,
         )
         db.add(user)
@@ -149,7 +152,7 @@ def seed(db: Session) -> dict:
             email=email,
             full_name=name,
             phone=phone,
-            password_hash=hash_password(DEMO_PASSWORD),
+            password_hash=hash_password(demo_password),
             role=UserRole.STAFF.value,
         )
         db.add(user)
@@ -161,7 +164,7 @@ def seed(db: Session) -> dict:
         email=ADMIN[0],
         full_name=ADMIN[1],
         phone=ADMIN[2],
-        password_hash=hash_password(DEMO_PASSWORD),
+        password_hash=hash_password(demo_password),
         role=UserRole.ADMIN.value,
     )
     db.add(admin)
@@ -376,7 +379,6 @@ def seed(db: Session) -> dict:
         "staff": len(staff_users),
         "trucks": len(trucks),
         "docks": len(DOCKS) + 1,
-        "password": DEMO_PASSWORD,
     }
 
 
