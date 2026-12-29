@@ -15,7 +15,10 @@ test.describe('Dockline end-to-end critical flows', () => {
     await expect(page.getByRole('heading', { name: 'Operations overview' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Live queue' })).toBeVisible()
 
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Analytics' }).click()
+    await page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Analytics' })
+      .click()
     await expect(page.getByRole('heading', { name: 'Analytics & reporting' })).toBeVisible()
     await expect(page.getByRole('button', { name: /export csv/i })).toBeVisible()
 
@@ -38,9 +41,16 @@ test.describe('Dockline end-to-end critical flows', () => {
     await signIn(page, 'driver1@warehouse.demo')
     await expect(page.getByRole('heading', { name: /Good day/ })).toBeVisible()
 
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Book a slot' }).click()
+    await page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Book a slot' })
+      .click()
     await expect(page.getByRole('heading', { name: 'Book a slot' })).toBeVisible()
-    const slot = page.locator('button:not([disabled])').filter({ hasText: /left/ }).first()
+    // Pick an empty slot so the driver's truck cannot already have an active booking there.
+    const slot = page
+      .locator('button:not([disabled])')
+      .filter({ hasText: /3 of 3 left/ })
+      .first()
     await expect(slot).toBeVisible()
     await slot.click()
     await page.getByPlaceholder('Palletised consumer goods').fill('E2E test pallets')
