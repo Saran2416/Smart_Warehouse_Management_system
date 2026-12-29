@@ -4,8 +4,9 @@ const baseURL = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:5173'
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 90_000,
-  expect: { timeout: 30_000 },
+  // Local runs hit a remote Neon Postgres instance, so allow for cold-start latency.
+  timeout: 180_000,
+  expect: { timeout: 90_000 },
   fullyParallel: false,
   workers: 1,
   retries: 0,
